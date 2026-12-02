@@ -10,10 +10,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="course.png" />
     <None Remove="teacher.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="course.png" />
     <Resource Include="teacher.png" />
   </ItemGroup>
 

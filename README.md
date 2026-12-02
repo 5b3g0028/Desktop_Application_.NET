@@ -19,3 +19,14 @@
 - 新增圖片資源：
   - `teacher.png` 與 `course.png`。
 - 更新 `2026_WpfApp5.csproj`，將 `teacher.png` 設為 `Resource` 類型。
+
+## ver2 (2026/12/02)
+改進 WPF 選課系統功能與介面
+
+### 新增功能：
+- 新增圖片資源並將其設為應用程式資源；
+- 調整視窗標題與尺寸；
+- 為 `StudentComboBox`、`TeacherTreeView`、`CourseListBox` 和按鈕新增事件處理器；
+- 新增資料模板以改善課程與教師的顯示；
+- 新增選課邏輯，包含選課檢查與紀錄顯示；
+- 優化使用者介面與互動體驗。
