@@ -1,4 +1,10 @@
-﻿using System.Windows;
+﻿using Microsoft.Win32;
+using System.IO;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Unicode;
+using System.Windows;
 
 namespace _2026_WpfApp5
 {
@@ -119,6 +125,57 @@ namespace _2026_WpfApp5
                 records.Add(newRecord);
                 RecordListView.ItemsSource = records;
                 RecordListView.Items.Refresh();
+            }
+        }
+
+        private void DeleteCourseButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedRecord != null)
+            {
+                records.Remove(selectedRecord);
+                RecordListView.ItemsSource = records;
+                RecordListView.Items.Refresh();
+            }
+            else
+            {
+                MessageBox.Show("請先選擇要刪除的紀錄！", "錯誤", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void RecordListView_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            selectedRecord = RecordListView.SelectedItem as Record;
+            if (selectedRecord != null)
+            {
+                StatusTextBlock.Text = $"已選擇紀錄: {selectedRecord.SelectedStudent.StudentName} - {selectedRecord.SelectedCourse.CourseName}";
+            }
+            else
+            {
+                StatusTextBlock.Text = "未選擇紀錄";
+            }
+        }
+
+        private void SaveCourseButton_Click(object sender, RoutedEventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog
+            {
+                Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*",
+                Title = "儲存課程紀錄",
+                DefaultExt = "json",
+                AddExtension = true
+            };
+
+            if (saveFileDialog.ShowDialog() == true)
+            {
+                JsonSerializerOptions options = new JsonSerializerOptions
+                {
+                    Encoder = JavaScriptEncoder.Create(UnicodeRanges.All),
+                    WriteIndented = true,
+                    ReferenceHandler = ReferenceHandler.IgnoreCycles
+                }; 
+
+                string jsonString = JsonSerializer.Serialize(records, options);
+                File.WriteAllText(saveFileDialog.FileName, jsonString);
             }
         }
     }

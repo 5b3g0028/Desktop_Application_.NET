@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_2026_WpfApp5"
         mc:Ignorable="d"
-        Title="2026WPF選課系統 ver2" Height="800" Width="1200">
+        Title="2026WPF選課系統 ver3" Height="800" Width="1200">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50" />
@@ -82,10 +82,10 @@
         </TabControl>
         <StackPanel Grid.Row="1" Grid.Column="1">
             <Button x:Name="AddCourseButton" Content="選課" Width="60" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,50,0,0" FontSize="16" Click="AddCourseButton_Click"/>
-            <Button x:Name="DeleteCourseButton" Content="退選" Width="60" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0" FontSize="16"/>
-            <Button x:Name="SaveCourseButton" Content="存檔" Width="60" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0" FontSize="16"/>
+            <Button x:Name="DeleteCourseButton" Content="退選" Width="60" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0" FontSize="16" Click="DeleteCourseButton_Click"/>
+            <Button x:Name="SaveCourseButton" Content="存檔" Width="60" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0" FontSize="16" Click="SaveCourseButton_Click"/>
         </StackPanel>
-        <ListView x:Name="RecordListView" Grid.Row="1" Grid.Column="2" Background="#FFE9F4F4" FontSize="14" HorizontalContentAlignment="Center" >
+        <ListView x:Name="RecordListView" Grid.Row="1" Grid.Column="2" Background="#FFE9F4F4" FontSize="14" HorizontalContentAlignment="Center" SelectionChanged="RecordListView_SelectionChanged" >
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="學號" DisplayMemberBinding="{Binding SelectedStudent.StudentId}" Width="100"/>
